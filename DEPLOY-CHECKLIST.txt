@@ -1,0 +1,10 @@
+WINSPIRE STEP 2 — HOSTED MCP CHECKLIST
+
+[ ] 1. Upload this folder to a GitHub repository.
+[ ] 2. Connect Render to that repository.
+[ ] 3. Deploy with render.yaml / Blueprint.
+[ ] 4. Wait for build + self-tests to pass.
+[ ] 5. Open https://<your-service>.onrender.com/healthz
+[ ] 6. Confirm JSON contains: {"ok":true,"service":"winspire-mcp","version":"2.2.0"}
+[ ] 7. Note the final MCP endpoint: https://<your-service>.onrender.com/mcp
+[ ] 8. Use that HTTPS /mcp URL in the next ChatGPT private-plugin test stage.
