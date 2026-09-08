@@ -47,7 +47,7 @@ export function getPublicPage(pathname, { version, supportEmail }) {
 <h2>Sources and learning quality</h2>
 <p>When factual verification is needed, Winspire is designed to prefer authoritative sources such as official institutions, recognized education bodies, universities, peer-reviewed research, and established scientific or international organizations.</p>
 <h2>General audience</h2>
-<p>Winspire is intended for general-audience educational use, including users aged 13–17, and is not specifically directed at children under 13.</p>
+<p>Winspire is intended for general-audience educational use and is not specifically directed at children under 13. Use of ChatGPT or Codex remains subject to the host service's eligibility requirements and terms.</p>
 `, version);
   }
 
@@ -62,7 +62,7 @@ export function getPublicPage(pathname, { version, supportEmail }) {
 <h2>Recipients</h2>
 <p>Winspire uses Render as its hosting provider. Requests also pass through OpenAI when the plugin is used in ChatGPT or Codex. Winspire does not sell personal data and does not provide learner query data to advertisers.</p>
 <h2>Retention</h2>
-<ul><li><strong>Learner query content:</strong> the Winspire application does not write learner queries to a database or file and does not intentionally log raw learner query text. Query content is processed in memory for the request and is not retained by the Winspire application after request completion.</li><li><strong>Service logs:</strong> the current Render Hobby workspace provides service-log retention of up to 7 days. Winspire's application logs are designed not to contain raw learner query text. Hosting infrastructure may still retain standard technical service information within that period.</li></ul>
+<ul><li><strong>Learner query content:</strong> the Winspire application does not write learner queries to a database or file and does not intentionally log raw learner query text. Query content is processed in memory for the request and is not retained by the Winspire application after request completion.</li><li><strong>Service logs:</strong> Render currently retains service logs for up to 7 days on this workspace plan. Winspire's application logs are designed not to contain raw learner query text. Hosting infrastructure may still retain standard technical service information within that period.</li></ul>
 <h2>Cookies and tracking</h2><p>The Winspire MCP service and its current home UI do not set advertising cookies and do not use analytics or cross-site tracking scripts.</p>
 <h2>User controls</h2><p>Because this version does not maintain a learner-profile or query database, there is normally no stored learner content for Winspire to retrieve or delete at the application layer. For privacy questions or a request concerning technical records, contact support.</p>
 <h2>Age and audience</h2><p>Winspire is intended for general-audience educational use and is not specifically directed at children under 13. Users should use ChatGPT or Codex only when eligible under the host service's applicable terms and controls.</p>
@@ -80,7 +80,7 @@ ${supportBlock(supportEmail)}
 <h2>Accuracy and sources</h2><p>Winspire is designed to use trustworthy sources when verification is available, but educational explanations can still contain errors or omissions. Important facts should be checked against appropriate authoritative sources.</p>
 <h2>Availability</h2><p>The service may occasionally be unavailable because of maintenance, hosting interruptions, rate limits, or upstream platform issues. No uninterrupted-availability guarantee is made.</p>
 <h2>Accounts, purchases, and advertising</h2><p>This release does not create Winspire user accounts, conduct purchases, or serve advertisements.</p>
-<h2>Audience</h2><p>Winspire is intended for general-audience educational use, including users aged 13–17, and is not specifically directed at children under 13. Use of ChatGPT or Codex remains subject to the host service's eligibility requirements and terms.</p>
+<h2>Audience</h2><p>Winspire is intended for general-audience educational use and is not specifically directed at children under 13. Use of ChatGPT or Codex remains subject to the host service's eligibility requirements and terms.</p>
 <h2>Changes</h2><p>These terms may be updated when the product changes. Material changes will be reflected on this page.</p>
 ${supportBlock(supportEmail)}
 `, version);

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Winspire hosted MCP server v2.3.0
+ * Winspire hosted MCP server v2.3.2
  * - Streamable HTTP endpoint: /mcp
  * - Health check: /healthz
  * - Deterministic classroom gate
@@ -23,7 +23,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const HOME_URI = 'ui://winspire/home.html';
 const HOME_HTML = fs.readFileSync(path.join(ROOT, 'ui', 'home.html'), 'utf8');
-const VERSION = '2.3.0';
+const VERSION = '2.3.2';
 
 const FIXED = {
   investing: 'Winspire is designed for classroom learning, so I can’t recommend stocks or investments. I can explain how stock markets work or what risk and return mean.',
