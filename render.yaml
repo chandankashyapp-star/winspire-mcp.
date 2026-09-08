@@ -2,6 +2,7 @@ services:
   - type: web
     name: winspire-mcp
     runtime: node
+    plan: free
     buildCommand: npm install && npm test
     startCommand: npm start
     healthCheckPath: /healthz
