@@ -1,43 +1,30 @@
-# Winspire MCP — Render deployment package
+# Winspire MCP v2.3 — Submission-Ready Server
 
-This package deploys the Winspire classroom gate and home MCP App as a remote Streamable HTTP MCP server.
+Public Streamable HTTP MCP server for Winspire discovery learning.
 
 ## Endpoints
 
-- `GET /healthz` — health check
-- `GET /` — service metadata
-- `POST /mcp` — MCP Streamable HTTP endpoint
+- MCP: `/mcp`
+- Health: `/healthz`
+- Status: `/` or `/status`
+- About: `/about`
+- Privacy: `/privacy`
+- Terms: `/terms`
+- Support: `/support`
+- OpenAI domain challenge: `/.well-known/openai-apps-challenge`
 
-## Local smoke test
+## Required environment variables before public submission
 
-Requires Node.js 20+.
+### `SUPPORT_EMAIL`
+Set this to the public email address you want users and reviewers to use. The support, privacy, and terms pages will display it. Do not submit while the support page says the contact is not configured.
 
-```bash
-npm install
-npm test
-npm start
-```
+### `OPENAI_APPS_CHALLENGE`
+Leave unset until the OpenAI plugin submission portal gives you a domain-verification token. Then set the variable to the exact token and redeploy. The challenge endpoint returns only that token as plain text.
 
-Then open `http://localhost:10000/healthz`.
+## Render
 
-## Deploy to Render
+The included `render.yaml` remains on `plan: free` for development/testing. Before public directory submission, move the running service to production-grade always-on compute so the MCP server does not sleep between requests.
 
-1. Put this folder in a GitHub repository.
-2. In Render choose **New → Blueprint** (because `render.yaml` is included), or create a **Web Service** manually.
-3. If creating manually:
-   - Runtime: Node
-   - Build command: `npm install && npm test`
-   - Start command: `npm start`
-   - Health check path: `/healthz`
-4. After deployment, Render gives you an HTTPS URL such as `https://winspire-mcp.onrender.com`.
-5. Your MCP endpoint is then:
+## Tests
 
-   `https://winspire-mcp.onrender.com/mcp`
-
-## Production note
-
-Render free web services can spin down after inactivity. That is fine for initial validation, but use an always-on paid service before a public plugin submission to avoid cold-start delays.
-
-## Data/privacy behavior
-
-The current server is stateless. It does not store learner messages, create profiles, or persist tool calls.
+`npm test` runs the deterministic classroom-gate self-tests.

@@ -1,9 +1,9 @@
 {
   "name": "winspire-mcp-server",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
   "type": "module",
-  "description": "Hosted Winspire MCP server for classroom discovery learning.",
+  "description": "Hosted Winspire MCP server for general-audience classroom discovery learning, with public policy pages and OpenAI domain verification support.",
   "engines": {
     "node": ">=20"
   },
