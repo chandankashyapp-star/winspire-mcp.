@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Winspire hosted MCP server v2.2.0
+ * Winspire hosted MCP server v2.3.0
  * - Streamable HTTP endpoint: /mcp
  * - Health check: /healthz
  * - Deterministic classroom gate
@@ -16,13 +16,14 @@ import { fileURLToPath } from 'node:url';
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import * as z from 'zod/v4';
+import { getPublicPage } from './public-pages.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const HOME_URI = 'ui://winspire/home.html';
 const HOME_HTML = fs.readFileSync(path.join(ROOT, 'ui', 'home.html'), 'utf8');
-const VERSION = '2.2.0';
+const VERSION = '2.3.0';
 
 const FIXED = {
   investing: 'Winspire is designed for classroom learning, so I can’t recommend stocks or investments. I can explain how stock markets work or what risk and return mean.',
@@ -211,6 +212,19 @@ if (process.argv.includes('--self-test')) {
 const handler = createMcpHandler(makeServer, { responseMode: 'json' });
 const mcpNodeHandler = toNodeHandler(handler);
 const port = Number.parseInt(process.env.PORT || '10000', 10);
+const SUPPORT_EMAIL = String(process.env.SUPPORT_EMAIL || '').trim();
+const OPENAI_APPS_CHALLENGE = String(process.env.OPENAI_APPS_CHALLENGE || '').trim();
+
+function sendHtml(res, html) {
+  res.writeHead(200, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'public, max-age=300',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'no-referrer',
+    'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  });
+  res.end(html);
+}
 
 const http = createHttpServer((req, res) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
@@ -233,16 +247,39 @@ const http = createHttpServer((req, res) => {
     return;
   }
 
-  if (url.pathname === '/' && req.method === 'GET') {
+  if ((url.pathname === '/' || url.pathname === '/status') && req.method === 'GET') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
     res.end(JSON.stringify({
       service: 'Winspire MCP',
       version: VERSION,
       mcp: '/mcp',
       health: '/healthz',
+      about: '/about',
+      privacy: '/privacy',
+      terms: '/terms',
+      support: '/support',
       storesUserData: false
     }));
     return;
+  }
+
+  if (url.pathname === '/.well-known/openai-apps-challenge' && req.method === 'GET') {
+    if (!OPENAI_APPS_CHALLENGE) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end('challenge_not_configured');
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+    res.end(OPENAI_APPS_CHALLENGE);
+    return;
+  }
+
+  if (req.method === 'GET') {
+    const page = getPublicPage(url.pathname, { version: VERSION, supportEmail: SUPPORT_EMAIL });
+    if (page) {
+      sendHtml(res, page);
+      return;
+    }
   }
 
   if (url.pathname !== '/mcp') {
