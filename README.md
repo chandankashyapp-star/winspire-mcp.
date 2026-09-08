@@ -1,4 +1,4 @@
-# Winspire MCP v2.3 — Submission-Ready Server
+# Winspire MCP v2.3.2 — Submission-Ready Server
 
 Public Streamable HTTP MCP server for Winspire discovery learning.
 

@@ -3,7 +3,7 @@ WINSPIRE MCP V2.3 DEPLOY CHECKLIST
 1. Replace the files in the existing winspire-mcp GitHub repo with this package.
 2. Confirm render.yaml contains plan: free while we are still testing.
 3. Commit to main; Render should auto-deploy.
-4. Confirm /healthz returns version 2.3.0.
+4. Confirm /healthz returns version 2.3.2.
 5. Open /about, /privacy, /terms, /support.
 6. In Render Environment, set SUPPORT_EMAIL to the public support email you want to publish.
 7. Confirm /support shows that email.
