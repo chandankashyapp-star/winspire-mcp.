@@ -1,4 +1,4 @@
-# Winspire MCP v2.3.2 — Submission-Ready Server
+# Winspire MCP v2.4.0 — Submission-Ready Server
 
 Public Streamable HTTP MCP server for Winspire discovery learning.
 
@@ -27,4 +27,12 @@ The included `render.yaml` remains on `plan: free` for development/testing. Befo
 
 ## Tests
 
-`npm test` runs the deterministic classroom-gate self-tests.
+`npm test` runs classroom-gate checks plus discovery-controller tests.
+
+## New controlled discovery tool
+`winspire_discovery_step` implements a friction-only pilot with signed stateless progression tokens: predict → observe → explain → apply → complete. A bare MCQ letter cannot unlock the next stage, and completion cannot be continued. Tokens expire after six hours and are invalidated by server restarts if WINSPIRE_SESSION_SECRET is not configured. Set a secure WINSPIRE_SESSION_SECRET environment variable on Render for stable progress across instances/restarts. Do not disclose it. No student answers or profiles are stored server-side by this tool.
+
+The tool **does not** score conceptual correctness or guarantee ChatGPT will call it. Deploy to staging and inspect MCP tool calls before promoting. For other science subjects the server only provides the earlier classroom scope gate; this is not universal curriculum progression.
+
+## Rollback
+Keep the existing v2.3.2 Render deployment and source package. Deploy v2.4.0 as a separate staging service, test multi-turn flows, then replace only when satisfied. Do not replace the old service blindly.

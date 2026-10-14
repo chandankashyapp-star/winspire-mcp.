@@ -17,13 +17,14 @@ import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import * as z from 'zod/v4';
 import { getPublicPage } from './public-pages.mjs';
+import { discoveryStep, selfTestController } from './discovery-controller.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const HOME_URI = 'ui://winspire/home.html';
 const HOME_HTML = fs.readFileSync(path.join(ROOT, 'ui', 'home.html'), 'utf8');
-const VERSION = '2.3.2';
+const VERSION = '2.4.0';
 
 const FIXED = {
   investing: 'Winspire is designed for classroom learning, so I can’t recommend stocks or investments. I can explain how stock markets work or what risk and return mean.',
@@ -131,6 +132,24 @@ function makeServer() {
   );
 
   server.registerTool(
+    'winspire_discovery_step',
+    {
+      title: 'Controlled Winspire discovery stage',
+      description: 'Use for Class 8 friction teaching. Start once with action=start, then call action=continue after each learner response with the signed progress_token from the previous call. Show ONLY the returned stage; stop after it. Do not advance after a bare MCQ letter. Always call winspire_classroom_gate first. The controller enforces pacing, not science mastery.',
+      inputSchema: z.object({
+        action: z.enum(['start','continue']),
+        progress_token: z.string().optional(),
+        learner_response: z.string().optional()
+      }),
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false, idempotentHint: false }
+    },
+    async input => {
+      const result = discoveryStep(input);
+      return {content:[{type:'text',text:JSON.stringify(result)}],structuredContent:result,isError:!result.ok};
+    }
+  );
+
+  server.registerTool(
     'winspire_home',
     {
       title: 'Open Winspire',
@@ -206,6 +225,7 @@ if (process.argv.includes('--self-test')) {
   }
   if (failed) process.exit(1);
   console.log(`PASS ${tests.length} Winspire classroom-gate self-tests`);
+  console.log(selfTestController());
   process.exit(0);
 }
 
